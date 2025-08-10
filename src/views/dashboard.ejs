@@ -1,0 +1,25 @@
+<% const body = `
+  <div class="grid">
+    <div class="card"><h3>Total</h3><div style="font-size:32px">${kpis.total}</div></div>
+    <div class="card"><h3>WIP</h3><div style="font-size:32px">${kpis.wip}</div></div>
+    <div class="card"><h3>Due Soon (48h)</h3><div style="font-size:32px">${kpis.dueSoon}</div></div>
+    <div class="card"><h3>Overdue</h3><div style="font-size:32px">${kpis.overdue}</div></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Latest Jobs</h3>
+    <table>
+      <thead><tr><th>Name</th><th>Status</th><th>Assignee</th><th>Due</th></tr></thead>
+      <tbody>
+        ${tasks.slice(0, 50).map(t => `
+          <tr>
+            <td>${t.name}</td>
+            <td><span class="badge">${t.status || '-'}</span></td>
+            <td>${t.assignee || '-'}</td>
+            <td>${t.dueDate ? new Date(t.dueDate).toLocaleString() : '-'}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  </div>
+`; %>
+<%- include('layout', { body }) %>
